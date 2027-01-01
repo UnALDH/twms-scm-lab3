@@ -84,8 +84,9 @@ public partial class pageGzlbb : System.Web.UI.Page
 
     private void Export(string FileType, string FileName)
     {
-        Response.Charset = "GB2312";
-        Response.ContentEncoding = System.Text.Encoding.UTF7;
+        // [CR-01 赖俊达] 统一报表导出编码为 UTF-8，修复原 Charset="GB2312" 与 Encoding.UTF7 冲突导致的乱码风险
+        Response.Charset = "UTF-8";
+        Response.ContentEncoding = System.Text.Encoding.UTF8;
         //输出标题
         Response.AppendHeader("Content-Disposition", "attachment;filename=" + HttpUtility.UrlEncode(FileName, Encoding.UTF8).ToString());
         Response.ContentType = FileType;
@@ -93,6 +94,7 @@ public partial class pageGzlbb : System.Web.UI.Page
         StringWriter tw = new StringWriter();
         HtmlTextWriter hw = new HtmlTextWriter(tw);
         this.GV.RenderControl(hw);
+        Response.Write("<meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\" />");
         Response.Write(tw.ToString());
         Response.End();
     }
