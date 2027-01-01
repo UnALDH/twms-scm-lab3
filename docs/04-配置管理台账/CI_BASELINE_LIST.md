@@ -48,4 +48,4 @@
 | `GZL-SCM-02` | `docs/04-配置管理台账/DATA_DICTIONARY.md` | 权威数据字典（文档 17 表 ↔ 物理库 16 表 + 4 视图 + 6 存储过程） |
 | `GZL-SCM-03` | `docs/04-配置管理台账/CHANGE_LOG.md` | 变更日志与 CR/基线发布记录 |
 | `GZL-SCM-04` | `docs/04-配置管理台账/CR-01_CODE_AND_DOC_ALIGNMENT.md` | CR-01 源码与文档一致性修复记录 |
-| `GZL-SCM-05` | `docs/04-配置管理台账/CR-02_CONFLICT_RESOLUTION.md` | CR-02 并发合并冲突与 CCB 仲裁记录（拟在 `v1.2` 演练补齐） |
+| `GZL-SCM-05` | `docs/04-配置管理台账/CR-02_CONFLICT_RESOLUTION.md` | CR-02 并发合并冲突与 CCB 仲裁记录（已在 `v1.2` 闭环） |
