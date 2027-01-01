@@ -46,17 +46,18 @@ using Gzl.CommonComponent;
             //获取用户在页面上的输入
             string userLoginName = txtUserName.Value;	//操作员
             string password = txtUserPwd.Value;			//密码
-            Session.Add("login_name", userLoginName);		//使用Session来保存操作员信息
-            XND xnd = new XND();
-            xnd.LoadData();
-            Session.Add("xnd", xnd.Xnd);  //使用Session来保存学年信息
             User user = new User();					//实例化User类
             user.LoadData(userLoginName);			//利用User类的LoadData方法，获取用户信息
 
             if (user.Exist)	//如果用户存在
             {
-                if (user.Dlmm == password)	//如果密码，转入index.aspx页面
+                if (user.Dlmm == password)	//如果密码正确，校验通过后再写入Session并转入index.aspx页面
                 {
+                    // [CR-01 赖俊达] 修复密码校验前提前写入Session的安全缺陷
+                    Session["login_name"] = userLoginName;	//使用Session来保存操作员信息
+                    XND xnd = new XND();
+                    xnd.LoadData();
+                    Session["xnd"] = xnd.Xnd;				//使用Session来保存学年信息
                     switch (user.Qx)       //判断操作员权限，并用Session记录对应的权限信息
                     {
                         case "管理员":
@@ -96,17 +97,18 @@ using Gzl.CommonComponent;
             string userLoginName = txtUserName.Value;	//教师
             string password = txtUserPwd.Value;			//密码
 
-            Session.Add("login_name", userLoginName);		//使用Session来保存教师信息
-            XND xnd = new XND();
-            xnd.LoadData();
-            Session.Add("xnd", xnd.Xnd);
             JS js = new JS();					//实例化JS类
             js.LoadData(userLoginName);			//利用JS类的LoadData方法，获取用户信息
 
             if (js.Exist)	//如果用户存在
             {
-                if (js.Dlmm == password)	//如果密码，转入teacher.aspx页面
+                if (js.Dlmm == password)	//如果密码正确，校验通过后再写入Session并转入teacher.aspx页面
                 {
+                    // [CR-01 赖俊达] 修复密码校验前提前写入Session的安全缺陷
+                    Session["login_name"] = userLoginName;	//使用Session来保存教师信息
+                    XND xnd = new XND();
+                    xnd.LoadData();
+                    Session["xnd"] = xnd.Xnd;
                     Session["mark"] = "teacher";
                     Response.Redirect("teacher.aspx",false);
                 }
@@ -115,7 +117,8 @@ using Gzl.CommonComponent;
                     Response.Write("<Script Language=JavaScript>alert(\"密码错误，请重新输入密码！\")</Script>");
 
                     //记录日志
-                    MyEventsLog log = new MyEventsLog("Glz.Login");
+                    // [CR-01 赖俊达] 修复教师登录失败日志源拼写错误："Glz.Login" -> "Gzl.Login"
+                    MyEventsLog log = new MyEventsLog("Gzl.Login");
                     string message = "教师[" + js.Jsbh + "]试图登录失败，原因：密码错误！";
                     log.WriteLog(EventLogEntryType.FailureAudit, message);
                 }
