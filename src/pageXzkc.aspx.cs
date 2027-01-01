@@ -18,6 +18,8 @@ public partial class pageXzkc : System.Web.UI.Page
 {
     protected void Page_Load(object sender, EventArgs e)
     {
+        // [CR-01 赖俊达] 补齐弹窗选择页统一权限校验（管理员/教学秘书），防止未登录或越权直接访问
+        Server.Execute("judgeJxms.aspx");
         if (!Page.IsPostBack)
         {
             InitData();

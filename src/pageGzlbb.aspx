@@ -3,6 +3,7 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head runat="server">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" /> <!-- [CR-01 赖俊达] 补齐页面字符集声明 -->
     <title>工作量报表</title>
     <link href="style/basic.css" rel="stylesheet" type="text/css" />
     <link href="style/nav.css" rel="stylesheet" type="text/css" />
