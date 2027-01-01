@@ -28,14 +28,14 @@
 
 | CI 编号 | 路径 | 文件数量 | 技术栈与说明 | v1.1 变更状态 |
 | --- | --- | ---: | --- | --- |
-| `GZL-SRC-00` | `src/` | 102 | ASP.NET 2.0 Web Forms（C# + SQL Server MDF）：含 32 个 `.aspx`、32 个 `.aspx.cs`、`App_Code/` 下 19 个 `.cs`、`web.config`、`DataBase/Gzl_Data.MDF` & `Gzl_Log.LDF`、9 个 CSS、1 个 JS、5 张图片、1 个 `.dwt` 模板 | 拟在任务 C 的 `CR-01` 提交中修复 `Login.aspx.cs` 日志源拼写与提前写 Session、`pageGzlbb.aspx(.cs)` 导出编码冲突，以及 5 个弹窗页缺失鉴权问题 |
+| `GZL-SRC-00` | `src/` | 102 | ASP.NET 2.0 Web Forms（C# + SQL Server MDF）：含 32 个 `.aspx`、32 个 `.aspx.cs`、`App_Code/` 下 19 个 `.cs`、`web.config`、`DataBase/Gzl_Data.MDF` & `Gzl_Log.LDF`、9 个 CSS、1 个 JS、5 张图片、1 个 `.dwt` 模板 | 已在 `CR-01`（commit `165ea05`，随 `7f475a1` 合入 `develop`）修复 `Login.aspx.cs` 日志源拼写与提前写 Session、`pageGzlbb.aspx(.cs)` 导出编码冲突，以及 5 个弹窗页缺失鉴权问题 |
 
 ### 历史审计缺陷与处置状态
 
-1. **日志源拼写 Bug（高）**：`src/Login.aspx.cs:118` 教师登录失败写入 `"Glz.Login"` → **纳入 `CR-01` 修复为 `"Gzl.Login"`**（并记录 `:93` 方法名 `brnTeacher_ServerClick` 历史命名兼容说明）。
-2. **登录态提前写入（高）**：`src/Login.aspx.cs` 密码校验前写入 `Session` → **纳入 `CR-01` 调整至校验通过后写入**。
-3. **报表导出编码冲突（中）**：`src/pageGzlbb.aspx(.cs)` 缺 `<meta charset>` 且 `GB2312` + `Encoding.UTF7` 冲突 → **纳入 `CR-01` 统一编码并补充说明**。
-4. **弹窗选择页鉴权缺口（高）**：5 个 `pageXz*.aspx.cs` 无 Session 校验 → **纳入 `CR-01` 补充统一鉴权校验**。
+1. **日志源拼写 Bug（高）**：`src/Login.aspx.cs:118` 教师登录失败写入 `"Glz.Login"` → **已在 `CR-01` 修复为 `"Gzl.Login"`**（并记录 `:93` 方法名 `brnTeacher_ServerClick` 历史命名兼容说明）。
+2. **登录态提前写入（高）**：`src/Login.aspx.cs` 密码校验前写入 `Session` → **已在 `CR-01` 调整至校验通过后写入**。
+3. **报表导出编码冲突（中）**：`src/pageGzlbb.aspx(.cs)` 缺 `<meta charset>` 且 `GB2312` + `Encoding.UTF7` 冲突 → **已在 `CR-01` 统一编码并补充说明**。
+4. **弹窗选择页鉴权缺口（高）**：5 个 `pageXz*.aspx.cs` 无 Session 校验 → **已在 `CR-01` 补充统一鉴权校验**。
 5. **伪加密缺陷（高）**：`src/App_Code/CommonComponent/Encrypt.cs` 双层异或等同单字节异或（登记二期整改，保证既有密码库兼容）。
 6. **SQL 注入与连接配置风险（高）**：全项目 `SqlParameter` 使用为 0，29 个 `.cs` 文件共 56 处字符串拼接；`web.config` 硬编码连接串（登记二期参数化重构）。
 7. **目录拼写与编码混杂（中低）**：`src/App_Code/DataAccessLayeer/` 多写一个 `e`；源码混用 UTF-8 与 GBK（已记录约束，避免无谓全库改名破坏历史）。
