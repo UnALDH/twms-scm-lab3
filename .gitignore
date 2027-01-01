@@ -1,0 +1,25 @@
+# Office 临时锁文件与缓存
+~$*.doc
+~$*.docx
+~$*.xls
+~$*.xlsx
+~$*.ppt
+~$*.pptx
+*.tmp
+*.bak
+
+# 本机文档转换暂存区
+_docx_stage/
+
+# 操作系统与编辑器杂项
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Python 缓存
+__pycache__/
+*.py[cod]
